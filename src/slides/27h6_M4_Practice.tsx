@@ -46,7 +46,7 @@ const CASES = [
   {
     title: '新產品上線前的檢查',
     have: '功能清單、測試案例、文案與圖片、價格與方案設定、預定上線時間',
-    todo: ['逐項驗功能', '校對文案與圖片', '確認價格與方案設定', '準備客服問答集', '安排上線後要看哪些數字', '決定要不要上'],
+    todo: ['逐項驗功能', '校對文案與圖片', '確認價格與方案設定', '準備客服問答集', '安排上線後要看哪些數字', '決定是否上線'],
   },
   {
     title: '客戶意見蒐集與問題處理',
@@ -65,7 +65,7 @@ export default function SlidePractice() {
       <div className="max-w-5xl mx-auto w-full space-y-4 pb-6">
 
         <AnimatedBlock stepIndex={1} className="rounded-2xl border border-sky-500/25 bg-sky-500/5 px-6 py-4">
-          <h3 className="text-sky-300 text-base font-bold mb-2.5">每一個情境，回答這四題</h3>
+          <h3 className="text-sky-300 text-base font-bold mb-2.5">每個情境要回答的四個問題</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5">
             {QUESTIONS.map((q, i) => (
               <div key={q} className="flex gap-3 items-baseline">
@@ -103,11 +103,12 @@ export default function SlidePractice() {
         </AnimatedBlock>
 
         <Callout tone="focus" stepIndex={3} label="這個月可以做的一件事">
-          這些方塊是打散的，順序要你自己排。先拿第一個對一次答案，再做另外兩個。
+          每個情境的工作項目都沒有排順序，由你自己安排。第一個情境前面排過，
+          可以先用它核對自己的四個答案，再做另外兩個。
           <span className="block mt-2">
-            做完挑一件你這個月至少還要再做兩次的工作，照前面那段指令讓它先反問你、再排一次流程。
+            接著挑一件這個月至少還會再做兩次的工作，照前面那段指令讓 AI 先提問、再排一次流程。
             <strong className="text-slate-100">排完先不要執行</strong>，
-            拿到流程之後先看兩件事：哪幾塊你每次都在等別人，以及哪一塊從來沒有人驗過。
+            拿到流程之後確認兩件事：哪些步驟每次都在等別人回覆，以及哪一個步驟沒有人驗收。
           </span>
         </Callout>
 

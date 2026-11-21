@@ -184,10 +184,10 @@ export default function SlideFlowShapes() {
           開頭三份資料分出去同時收（並行），中間檢查完分兩條路（條件），
           草稿那一塊自己來回改幾次（循環）。
           <span className="block mt-2">
-            要判斷兩塊有沒有先後，問一句就夠：
-            <strong className="text-slate-300">B 要用到 A 做出來的哪一樣東西？</strong>
-            講得出那樣東西（草稿要用分析算出來的數字），B 就排在 A 後面；
-            講不出來（銷售數字跟客服數字誰都用不到對方），兩塊可以一起做。
+            判斷兩個步驟有沒有先後，看
+            <strong className="text-slate-300">B 需不需要用到 A 的產出</strong>。
+            週報草稿需要分析算出來的數字，所以排在分析後面；
+            銷售數字與客服數字互相用不到，可以同時進行。
           </span>
         </Callout>
 

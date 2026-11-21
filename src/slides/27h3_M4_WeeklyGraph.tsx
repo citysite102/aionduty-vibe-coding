@@ -68,7 +68,7 @@ export default function SlideWeeklyGraph() {
 
         {/* 一、現在的做法 */}
         <AnimatedBlock stepIndex={1} className="rounded-2xl border border-slate-800 bg-slate-900 px-6 py-4">
-          <h3 className="text-slate-100 text-base font-bold mb-3">每週一那份營運週報，現在是這樣做的</h3>
+          <h3 className="text-slate-100 text-base font-bold mb-3">目前的作業流程</h3>
           <div className="flex items-center gap-2 flex-wrap mb-3">
             {MANUAL.map((s, i, arr) => (
               <div key={s} className="flex items-center gap-2">
@@ -82,10 +82,10 @@ export default function SlideWeeklyGraph() {
             ))}
           </div>
           <p className="text-slate-400 text-base leading-relaxed">
-            五步排成一條線，每一步都要你回來推一次。
-            中間「寫報告」那一步丟給 AI 就做得動，
-            <strong className="text-slate-200">但一週下來最花時間的是前面跟三個部門要數字，
-            以及後面一個一個對數字。</strong>
+            這五個步驟是循序的，每一步都要人手動啟動下一步。
+            其中「寫報告與建議」可以交給 AI 執行，
+            <strong className="text-slate-200">但最花時間的是前段向三個部門要數字，
+            以及後段逐筆核對數字。</strong>
           </p>
         </AnimatedBlock>
 
@@ -212,8 +212,8 @@ export default function SlideWeeklyGraph() {
           <div className="overflow-x-auto">
             <div className="min-w-[600px]">
               <div className="grid grid-cols-2 gap-6 pb-2 border-b border-slate-800 font-mono text-xs text-slate-500">
-                <span>計時器那種開發工作</span>
-                <span>每週的營運週報</span>
+                <span>計時器專案</span>
+                <span>營運週報</span>
               </div>
               {MAPPING.map((m) => (
                 <div

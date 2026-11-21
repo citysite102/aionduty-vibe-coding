@@ -100,16 +100,16 @@ export default function SlidePlanPrompt() {
 
         <AnimatedBlock stepIndex={1} className="rounded-2xl border border-slate-800 bg-slate-900 px-6 py-4">
           <p className="text-slate-300 text-base leading-relaxed">
-            我第一次想把每週的營運週報交給 AI 做，打進去的第一句話是
+            我第一次把每週的營運週報交給 AI 規劃，輸入的第一句話是
             <strong className="text-slate-100">「幫我把每週營運週報這件事，排成一套每週照著跑的流程」</strong>。
           </p>
           <p className="text-slate-400 text-base leading-relaxed mt-2">
-            它回了一份流程，步驟齊全，順序也說得通。讀第二遍才發現，裡面有一半是它自己假設的：
-            數字跟哪個部門要、誰驗、週一幾點要交，這些我都沒講，它就先填了一個進去。
+            它回了一份步驟完整、順序也合理的流程。但是看第二遍會發現，其中有幾項是它自行假設的：
+            數字向哪個部門取得、由誰驗收、週一幾點前要交，這些我都沒有說明，它直接填了一個答案進去。
           </p>
           <p className="text-slate-400 text-base leading-relaxed mt-2">
-            所以底下這段指令把順序倒過來：先讓它問我，問完重講一次給我確認，
-            排好的流程也先不要動手，等我說可以才開始。
+            下面這段指令改變了執行順序：先請它提問，把問到的條件整理成一份規劃讓我確認，
+            確認之前不要開始執行。
           </p>
         </AnimatedBlock>
 

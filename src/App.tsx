@@ -46,6 +46,7 @@ import Slide10f from './slides/10f_M1_DesktopFirst';
 import Slide11 from './slides/11_M1_CodeSetup';
 import Slide11b from './slides/11b_M1_ClaudeCodeUI';
 import Slide11d2 from './slides/11d2_M1_TerminalKeys';
+import Slide11d4 from './slides/11d4_M1_HeadlessRun';
 import Slide11d3 from './slides/11d3_M1_WarpRichInput';
 import Slide11e from './slides/11e_M1_ClaudeMenuTabs';
 import Slide12 from './slides/12_M1_Example1';
@@ -343,7 +344,7 @@ const LIVE_TITLES = [
   "一個工作有好幾條路，該怎麼安排？",
   "四種流程結構：循序、並行、條件、循環",
   "實作拆解：一份營運週報如何變成 Graph？",
-  "工作交接前，必須確認四件事",
+  "工作節點之間的交接規格：四個欄位",
   "讓 Agent 先規劃流程，再執行工作",
   "練習：三種日常工作，你會怎麼安排？",
   "把專案推上 GitHub，它才不只在這台電腦",
@@ -400,6 +401,7 @@ const LIVE_TITLES = [
   "選修：Warp 終端機的三個特點",
   "Claude Code 終端機版本配置",
   "選修：模式切換、Shell 模式、終止執行",
+  "選修：一行指令叫 Claude 做事，不用開介面",
   "選修：Rich Input，在 Warp 裡寫長指示",
 ];
 
@@ -596,6 +598,7 @@ const LIVE_SLIDES = [
   Slide10a,
   Slide11,
   Slide11d2,
+  Slide11d4,
   Slide11d3,
 ];
 
