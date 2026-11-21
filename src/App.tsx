@@ -139,6 +139,12 @@ import Slide27g5 from './slides/27g5_M4_GraphMap';
 import Slide27g6 from './slides/27g6_M4_GraphFeedback';
 import Slide27g7 from './slides/27g7_M4_GraphLearning';
 import Slide27g8 from './slides/27g8_M4_GraphBuild';
+import Slide27h from './slides/27h_M4_WhichPath';
+import Slide27h2 from './slides/27h2_M4_FlowShapes';
+import Slide27h3 from './slides/27h3_M4_WeeklyGraph';
+import Slide27h4 from './slides/27h4_M4_Handoff';
+import Slide27h5 from './slides/27h5_M4_PlanPrompt';
+import Slide27h6 from './slides/27h6_M4_Practice';
 import SlideTestTypes from './slides/27c_M4_TestTypes';
 import SlideTestWorth from './slides/27c2_M4_TestWorth';
 import SlideTestHooks from './slides/27c3_M4_TestHooks';
@@ -334,6 +340,12 @@ const LIVE_TITLES = [
   "讓失敗成為規則：從錯誤回饋到下一輪執行",
   "經驗的五個落點，最後一個是流程本身",
   "兩段 Prompt：先排 Graph，再照著開工",
+  "一個工作有好幾條路，該怎麼安排？",
+  "四種流程結構：循序、並行、條件、循環",
+  "實作拆解：一份營運週報如何變成 Graph？",
+  "工作交接前，必須確認四件事",
+  "讓 Agent 先規劃流程，再執行工作",
+  "練習：三種日常工作，你會怎麼安排？",
   "把專案推上 GitHub，它才不只在這台電腦",
   "金鑰和客戶資料不能跟著推上去",
   "部署上線：把 GitHub 上的專案接上 Vercel",
@@ -524,6 +536,12 @@ const LIVE_SLIDES = [
   Slide27g6,
   Slide27g7,
   Slide27g8,
+  Slide27h,
+  Slide27h2,
+  Slide27h3,
+  Slide27h4,
+  Slide27h5,
+  Slide27h6,
   Slide27b8b,
   Slide27b8c,
   Slide27b8d,
@@ -611,8 +629,8 @@ const SECTION_DEFS = [
   { start: 77, label: 'Harness 進階：自動化檢查與規範維護' },
   { start: 87, label: 'Multi-Agent 協作：建立分工與品質管理流程' },
   { start: 109, label: 'Loop 與 Graph Engineering：從自動迭代到工作流程設計' },
-  { start: 140, label: '整合專案實戰：從需求規格到產品上線' },
-  { start: 181, label: '補充單元：終端機與 Claude Code 操作基礎' },
+  { start: 146, label: '整合專案實戰：從需求規格到產品上線' },
+  { start: 187, label: '補充單元：終端機與 Claude Code 操作基礎' },
 ];
 
 /** 把拆好的頁面替換進原本的順序。沒拆過的維持原樣。 */

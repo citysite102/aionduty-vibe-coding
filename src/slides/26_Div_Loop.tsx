@@ -10,6 +10,8 @@ import { SectionDivider } from '../components/SectionDivider';
 // `課程銷售頁_文案.md` 三個地方必須一起改，不能只動一邊（D-5）。
 // 航行日誌那一頁原本算在「送上線」，重算時歸回「放手跑一次」（它是單元 7-3 的最後一頁），
 // 新的那五頁自成一塊。
+// 2026-11-17：又加了一個六頁的單元（用 Prompt 規劃工作流程），所以多一塊
+// 「換成你的工作」，weight 重算成 36。章節名這一輪沒有改，現有的名字涵蓋得到。
 // weight 是相對比例，不要改回絕對頁碼：拆頁會讓頁碼一直漂，
 // 而右下角本來就有「Slide N / 總數」，兩邊對不上比沒有更糟。
 export default function SlideDivLoop() {
@@ -18,7 +20,7 @@ export default function SlideDivLoop() {
       number="MODULE 4"
       subtitle="從自動迭代到工作流程設計"
       title="Loop 與 Graph Engineering"
-      // weight 就是各塊實際的頁數（分節頁自己不算），2026-11-04 重算過一次，合計 30。
+      // weight 就是各塊實際的頁數（分節頁自己不算），2026-11-17 重算過一次，合計 36。
       // 不要寫絕對頁碼進 note，但 weight 本來就是比例，拿實際頁數當比例最準。
       //
       // **搬頁或拆頁之後一定要回來重算**，這一行漏過一次：10-05 算完之後 10-07 補了案例判斷頁、
@@ -43,6 +45,7 @@ export default function SlideDivLoop() {
         { label: '出事怎麼辦', weight: 5, note: '踩煞車，和放手前的五道邊界' },
         { label: '放手跑一次', weight: 5, note: '看它自己改、自己驗' },
         { label: '工作怎麼排', weight: 9, note: '哪些同時做，壞了怎麼接' },
+        { label: '換成你的工作', weight: 6, note: '每週那件事也排一次' },
         { label: '送上線', weight: 8, note: '推上去，變成一個網址' },
       ]}
     />
