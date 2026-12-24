@@ -389,7 +389,7 @@ export default function SlideTerminalBasics() {
               <span>
                 {activeTab === 'commands'
                   ? '按任何一顆，右邊的終端機會實際跑一次，底下那格會說明它做了什麼。'
-                  : '點擊右方帶有「模擬鍵」的快速鍵，可以在模擬終端機上觸發對應行為。'}
+                  : '標著「模擬鍵」的那幾顆會在右邊示範一次，其餘的是在真的終端機裡才有作用。'}
               </span>
             </div>
           </AnimatedBlock>

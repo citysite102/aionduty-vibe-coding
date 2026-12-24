@@ -19,6 +19,14 @@ import { hoverIsolateGrid, hoverIsolateCard } from '../components/hoverIsolate';
  * 另外文件寫了兩件學員最容易卡住的事，這一頁補上去了：安裝過程不顯示進度，
  * 以及裝完要「open a new terminal window and run `claude --version`」，
  * 說找不到 claude 就是安裝路徑還沒進 PATH。
+ *
+ * 2026-12-25 重查同一頁。**npm 那條的 Node 需求降了**：現在的原文是「The npm package
+ * requires Node.js 18 or later」，2026-11-01 查到的是 22，畫面上那兩處已經改成 18。
+ * 原生安裝器仍是 Recommended，三組指令與 npm 套件名都沒變（官方現在的 npm 指令帶
+ * `@latest`，裝新的沒差，這裡不加是為了讓那一行短一點）。
+ * 同一頁新增了 Homebrew（`brew install --cask claude-code`）與 WinGet 兩個分頁，
+ * 這一頁刻意不收：學員多半沒有 Homebrew，為了裝 Claude Code 先裝一套套件管理器
+ * 比原生安裝器那一行還麻煩。要收的話是整格改寫，不要順手塞進去。
  * 下次改版前先重查那一頁，不要憑印象改。
  */
 export default function SlideCodeSetup() {
@@ -65,7 +73,7 @@ export default function SlideCodeSetup() {
             </div>
             <div className="flex items-baseline gap-2.5 rounded-lg border border-slate-800 bg-slate-950 px-3 py-2">
               <a href="https://nodejs.org" target="_blank" rel="noreferrer" className="shrink-0 font-bold text-sky-400 hover:underline">Node.js</a>
-              <span className="text-xs text-slate-500">選 LTS 版本，會一起裝好 npm；走 npm 安裝需要 22 以上</span>
+              <span className="text-xs text-slate-500">選 LTS 版本，會一起裝好 npm；走 npm 安裝需要 18 以上</span>
             </div>
             <div className="flex items-baseline gap-2.5 rounded-lg border border-slate-800 bg-slate-950 px-3 py-2">
               <a href="https://git-scm.com/downloads" target="_blank" rel="noreferrer" className="shrink-0 font-bold text-sky-400 hover:underline">Git</a>
@@ -110,7 +118,7 @@ export default function SlideCodeSetup() {
             <div className="text-emerald-400">$ curl -fsSL https://claude.ai/install.sh | bash</div>
             <div className="text-slate-500 pt-1"># Windows（在 PowerShell 執行；用 cmd 的話官方另有一行 install.cmd）</div>
             <div className="text-emerald-400">&gt; irm https://claude.ai/install.ps1 | iex</div>
-            <div className="text-slate-500 pt-1"># 兩個平台通用的備案：用 npm（需 Node 22 以上）</div>
+            <div className="text-slate-500 pt-1"># 兩個平台通用的備案：用 npm（需 Node 18 以上）</div>
             <div className="text-emerald-400">$ npm install -g @anthropic-ai/claude-code</div>
             <div className="text-emerald-400 pt-1">$ claude<span className="text-slate-500">  # 首次啟動會引導登入，或輸入 /login</span></div>
           </div>

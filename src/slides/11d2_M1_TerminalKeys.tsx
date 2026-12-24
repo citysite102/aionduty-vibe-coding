@@ -2,7 +2,6 @@ import { Keyboard, ClipboardCheck, Terminal, Undo2 } from 'lucide-react';
 import { OptionalTag } from '../components/OptionalTag';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
-import { UpdateNote } from '../components/UpdateNote';
 
 /**
  * 最後查證：2026-09-21，逐條對照 code.claude.com/docs/en/permission-modes。
@@ -29,6 +28,13 @@ import { UpdateNote } from '../components/UpdateNote';
  * filesystem commands (`mkdir`, `touch`, `mv`, `cp`, `rm`, `rmdir`, `sed`)」，
  * 2026-09 查到的只有 mkdir, touch, mv, cp。**`rm` 進了清單，刪檔案不會問**，
  * 所以畫面上那一行補了 rm，這一頁最後那個 Callout 的提醒也因此更重要。
+ *
+ * 2026-12-25 重查同兩節。acceptEdits 的清單沒變；循環那一列的原文換成
+ * 「Cycle through `default` (labeled Manual in the mode indicator) and `acceptEdits`,
+ * then `plan`, `bypassPermissions`, and `auto` where available」，
+ * 也就是**啟用了 bypassPermissions 的人，它插在 auto 前面**。那個模式要自己另外開，
+ * 預設沒有，所以畫面上這四個繞一圈對一般學員仍然成立，不改。
+ * 整章九這一輪要重錄，`UpdateNote` 與右上角的日期記號拿掉，現況直接寫在那一排模式裡。
  * 下次改版前先重查那兩節，不要憑印象改。
  *
  * 這一組數值與 30_Cheat_Perms.tsx 同步，改一邊要改兩邊。
@@ -107,20 +113,12 @@ export default function SlideTerminalKeys() {
       title="選修：模式切換、Shell 模式、終止執行"
       subtitle={<><OptionalTag /> Terminal-only Moves</>}
       icon={Keyboard}
-      updated={{ date: '2026/11/01' }}
     >
       <div className="max-w-5xl mx-auto space-y-4 pb-6">
 
         <AnimatedBlock stepIndex={1} as="p" className="text-slate-300 text-base leading-relaxed">
           這三種在終端機裡都是按鍵。<strong className="text-slate-100">換模式桌面版也做得到</strong>，只是改用介面上的選單，不叫 <span className="font-mono text-slate-200">Shift + Tab</span>；Shell 模式那個是終端機獨有的。
         </AnimatedBlock>
-
-        <UpdateNote>
-          auto 現在排在 plan 後面，<strong className="text-slate-100">四個模式繞一圈都會經過</strong>，
-          而且不分方案，終端機與 VS Code 擴充套件開起來都是 auto。
-          acceptEdits 的免問清單現在也列了 <code className="font-mono text-slate-200">rm</code> 與{' '}
-          <code className="font-mono text-slate-200">rmdir</code>，在那個模式下刪檔案不會先問你。
-        </UpdateNote>
 
         {KEYS.map((k, i) => {
           const Icon = k.icon;

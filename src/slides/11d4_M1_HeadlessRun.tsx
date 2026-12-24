@@ -4,9 +4,7 @@ import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
 
 /**
- * 章節九最後一段，2026-11-22 新增，影片裡沒有這一段。
- * 整支單元 9-2 已經錄過，這一頁是新增的，所以不掛 `UpdateNote`（A-5：
- * 記號只給「影片已經定版、但畫面後來改過」的頁面，新增的頁面錄完自然會對上）。
+ * 2026-11-22 新增。2026-12-25 整章九重錄，所以這一頁也會有影片，不掛任何記號。
  *
  * ── 為什麼加這一頁（B-5b）────────────────────────────────────
  * 這一章原本列的三個「終端機才有的」裡，只有 Shell 模式（`!`）是真的獨有：
@@ -29,6 +27,14 @@ import { Callout } from '../components/Callout';
  *     也就是**沒有列到又需要核准的動作會被擋掉**，不是偷偷放行。
  * 排程那一格講的 cron 是作業系統的東西，不在 Claude 的文件裡，
  * 畫面上只寫「交給系統的排程工具」，不要寫成 Claude 的功能。
+ *
+ * 2026-12-25 重查同一頁（它現在叫 Run Claude Code programmatically）。上面每一條都還成立：
+ * `-p`／`--print`、10MB 管線上限、`package.json` 的 `lint:claude` 例子、三種
+ * `--output-format`、`result` 與 `total_cost_usd`、`--allowedTools "Bash,Read,Edit"`、
+ * 以及 v2.1.302 之後 `-p` 從 Manual 開始，都一字不差。
+ * 新增了一個 `--bare`（跳過 hooks、Skill、MCP 與 CLAUDE.md 的快速啟動，官方說它
+ * 之後會變成 `-p` 的預設）。**這一頁刻意不收**：這一章的學員還沒有 hook 也沒有 MCP，
+ * 寫上去等於先解釋一個他沒有的東西。等它真的變成預設再回來改這一頁。
  * 下次改版前先重查那一頁，不要憑印象改。
  *
  * 用色：三段指令的標籤 sky、注意事項 amber，合計兩種（A-1）。

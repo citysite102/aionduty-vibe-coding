@@ -4,14 +4,17 @@ import { OptionalTag } from '../components/OptionalTag';
 import { Callout } from '../components/Callout';
 
 /**
- * 章節九最後一頁，2026-11-08 新增，影片裡沒有這一段（所以掛 `kind: '新增'`，A-5）。
+ * 2026-11-08 新增，影片裡沒有這一段，所以原本掛著 `kind: '新增'`。
+ * 2026-12-25 整章九要重錄，記號拿掉（A-5：重錄之後畫面與影片本來就會對上）。
+ * 它也不再是這一章的最後一頁，`claude -p` 那一頁排在它前面。
  *
  * ── 為什麼擺這裡（B-5／B-5b）────────────────────────────────
- * 它要兩個前提：裝了 Warp（Slide 212）、而且 Claude Code 是在 Warp 裡面跑的（Slide 213）。
- * 擺在終端機這一章的最後，兩個前提剛好都成立。
- * **不要併進 Slide 212。** 那一頁的標題寫著「三個特點」而且已經錄過影，
- * 加第四個就得改標題，D-5 說錄過影的頁面標題不能動。
- * 也不要併進 Slide 214，那三個是 Claude Code 自己的按鍵，這一個是 Warp 給的。
+ * 它要兩個前提：裝了 Warp（`10a_M1_WarpTerminal`）、而且 Claude Code 是在 Warp 裡面跑的
+ * （`11_M1_CodeSetup`）。擺在終端機這一章的最後，兩個前提剛好都成立。
+ * **不要併進 `10a`**，那一頁的標題寫著「三個特點」，加第四個就得改標題。
+ * 也不要併進 `11d2`，那三個是 Claude Code 自己的按鍵，這一個是 Warp 給的。
+ * （檔頭原本寫的是 Slide 212／213／214，那是 2026-11-08 的頁碼。插頁之後全部位移了，
+ * 所以改成寫檔名，B-2b：順序的真相是 `LIVE_SLIDES`，檔名才不會指錯。）
  *
  * ── 出處（C-1）────────────────────────────────────────────
  * 最後查證：2026-11-08，對照 docs.warp.dev/agents/cli-agents/rich-input
@@ -24,6 +27,7 @@ import { Callout } from '../components/Callout';
  *     列出來的是當下那個 agent 的，跑 Claude Code 就是 Claude 的 Skill）。
  *   - 設定在 Settings > Agents > Third party CLI agents，快捷鍵可以改。
  * 文件沒有寫這個功能要不要付費，所以畫面上不要寫「免費」。
+ * 2026-12-25 重查同兩頁，上面每一條都還成立（`Ctrl-G`、四項功能、設定路徑都沒變）。
  * 下次改版前先重查那兩頁，不要憑印象改。
  *
  * 用色：只有 sky 一種（A-1）。`Ctrl-G`、`@`、`/skills` 都是 Warp 的東西不是 Claude 的，
@@ -59,7 +63,6 @@ export default function SlideWarpRichInput() {
       title="選修：Rich Input，在 Warp 裡寫長指示"
       subtitle={<><OptionalTag /> Rich Input Editor</>}
       icon={Keyboard}
-      updated={{ date: '2026/11/01', kind: '新增' }}
     >
       <div className="max-w-5xl mx-auto w-full space-y-4 pb-6">
 

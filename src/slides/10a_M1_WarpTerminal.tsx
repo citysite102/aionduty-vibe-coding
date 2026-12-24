@@ -3,7 +3,6 @@ import { Terminal, Cpu, Share2, Award, AlertCircle, CheckCircle2, Circle } from 
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { OptionalTag } from '../components/OptionalTag';
 import { LiveDemo } from '../components/LiveDemo';
-import { UpdateNote } from '../components/UpdateNote';
 
 /**
  * 最後查證：2026-11-01，對照 docs.warp.dev。當時的現況與這一頁的差距：
@@ -16,7 +15,10 @@ import { UpdateNote } from '../components/UpdateNote';
  *     退回終端機按 Esc。
  *   - Warp 自己現在的說法是「open-source Agentic Development Environment」，
  *     不只是終端機。畫面上那句「內建 AI 輔助的終端機工具」是影片錄的版本，照 A-5 留著。
- * 影片裡念的是 `#`，所以那一格不動，現況寫在 `UpdateNote`。
+ *
+ * 2026-12-25 重查同兩頁，上面三條都還成立。整章九這一輪要重錄，所以把 Terminal／Agent
+ * 兩種輸入寫回卡片本體，`UpdateNote` 與右上角的日期記號一起拿掉（A-5：記號只給
+ * 「影片已經定版、但畫面後來改過」的頁面，重錄之後畫面與影片本來就會對上）。
  * 下次改版前先重查那兩頁，不要憑印象改。
  */
 export default function SlideWarpTerminal() {
@@ -27,7 +29,6 @@ export default function SlideWarpTerminal() {
       title="選修：Warp 終端機的三個特點"
       subtitle={<><OptionalTag /> Modern Terminal with Warp AI</>}
       icon={Terminal}
-      updated={{ date: '2026/11/01' }}
     >
       <LiveDemo kind="terminal" />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-6xl mx-auto mt-1 items-stretch">
@@ -51,7 +52,7 @@ export default function SlideWarpTerminal() {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-slate-200">像編輯器一樣好打字</h4>
-                  <p className="text-xs text-slate-400 mt-0.5">滑鼠點擊任意處定位、複製、貼上，還有內建拼字檢查，不用靠上一頁那幾個 Ctrl 鍵移動游標。</p>
+                  <p className="text-xs text-slate-400 mt-0.5">滑鼠點擊任意處定位、複製、貼上，還有內建拼字檢查，不用靠那幾個 Ctrl 鍵移動游標。</p>
                 </div>
               </AnimatedBlock>
 
@@ -60,8 +61,8 @@ export default function SlideWarpTerminal() {
                   <Terminal size={16} />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-200">內建 AI 提示與 Command Search</h4>
-                  <p className="text-xs text-slate-400 mt-0.5">忘記指令？直接按 <code>#</code> 輸入中文：「幫我把連接埠 3000 的程式關掉」，AI 直接幫你寫出指令。</p>
+                  <h4 className="text-sm font-bold text-slate-200">內建 AI，忘記指令用中文問</h4>
+                  <p className="text-xs text-slate-400 mt-0.5">把「幫我把連接埠 3000 的程式關掉」直接打進輸入框，Warp 會判斷這不是指令，轉給它的 AI 寫出指令給你。要回到打指令按 <code>Esc</code>。</p>
                 </div>
               </AnimatedBlock>
 
@@ -113,14 +114,6 @@ export default function SlideWarpTerminal() {
               </ul>
             </div>
           </AnimatedBlock>
-
-          <UpdateNote>
-            現在不用先按 <code className="font-mono text-slate-200">#</code>：直接把中文打進輸入框，
-            Warp 會自己判斷這是在問問題、轉給它的 agent（也可以打{' '}
-            <code className="font-mono text-slate-200">/agent</code> 或按 ⌘ + Enter，
-            Windows 與 Linux 是 Ctrl + Shift + Enter），要回到打指令按 Esc。
-            <code className="font-mono text-slate-200">#</code> 還能用，官方文件把它標成 Legacy。
-          </UpdateNote>
         </div>
 
         {/* Right column: Interactive high-fidelity Warp mockup (Image 2) */}
