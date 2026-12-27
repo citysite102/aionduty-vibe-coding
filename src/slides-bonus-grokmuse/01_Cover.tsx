@@ -16,6 +16,11 @@ import { SourceFoot, SRC } from './_Source';
  *
  * 路線用三塊圖，不要寫成「接下來會講⋯」那種句子（D-2 的後設導覽句）。
  *
+ * **每一塊是「一句定位（`lead`）＋ 一個具體的例子（`body`）」**（2026-12-27 講師）。
+ * 舊版三塊都直接從案例開始寫（「日常那一邊：把 Instagram 收藏的店整理成地圖清單⋯」），
+ * 但案例後面每一頁都會講，**封面要給的是定位**：Muse 主打日常生活的情境，
+ * Grok Bot 主打工作上的助手。例子留一句就夠，長度也回到三塊一樣高。
+ *
  * **開場那一句 2026-12-27 重寫（講師說太 AI）。** 原本是「今年換兩件真的會做的事：
  * 一個週末的飯局，跟一張客人在催的訂單。」三個毛病：「去年⋯今年⋯」是對仗的框；
  * 「真的會做的事」與「客人在催的」是修飾語不是資訊；而且那兩個案例底下三塊路線圖
@@ -34,17 +39,20 @@ const ROUTE = [
   {
     icon: UserRound,
     head: 'Meta Muse',
-    body: '日常那一邊：把 Instagram 收藏的店整理成地圖清單，再跟朋友的助理對時間。',
+    lead: '主打日常生活的情境',
+    body: '把 Instagram 收藏的店整理成地圖清單，再跟朋友對時間。',
   },
   {
     icon: Bot,
     head: 'Grok Bot',
-    body: '工作那一邊：建一個訂單助理，彙整四個人的訊息判斷能不能答應客人。急單還可以派好幾個 Bot 分頭查。',
+    lead: '主打工作上的助手',
+    body: '一類工作固定交給一個 Bot，急單還可以派好幾個分頭查。',
   },
   {
     icon: Split,
-    head: '資料會分到哪裡去',
-    body: '兩個助理各有自己的雲端電腦，檔案不會自動共用。我的收藏與行程留在我這邊，庫存與到貨日要讓同事查得到。',
+    head: '兩邊各有各的雲端電腦',
+    lead: '檔案不會自動共用',
+    body: '我的收藏與行程留在我這邊，庫存與到貨日要讓同事查得到。',
   },
 ];
 
@@ -71,6 +79,7 @@ export default function SlideGmCover() {
                 </span>
                 <span className="text-slate-100 font-bold text-base">{r.head}</span>
               </div>
+              <p className="text-slate-100 text-sm font-bold leading-relaxed">{r.lead}</p>
               <p className="text-slate-400 text-sm leading-relaxed">{r.body}</p>
             </AnimatedBlock>
           ))}
