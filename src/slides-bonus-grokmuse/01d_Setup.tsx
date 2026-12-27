@@ -61,7 +61,7 @@ const SIDES = [
       {
         icon: CreditCard,
         k: '費用',
-        v: 'X 訂閱五階，月繳 Free 0、Plus 8、Premium 30、Super 100、Ultra 200 美元；年繳便宜一些，Premium 是 300 美元一年。Team Bot 另外要 Team 或 Enterprise 方案，團隊裡至少要有另一個人，而且只能月繳。可以建幾個 Bot，官方文件沒有寫。',
+        v: 'X 訂閱五階，月繳 Free 0、Plus 8、Premium 30、Super 100、Ultra 200 美元；年繳便宜一些，Premium 是 300 美元一年。Team Bot 另外要 Team 或 Enterprise 方案，團隊裡至少要有另一個人，其中 Team 方案只能月繳。可以建幾個 Bot，官方文件沒有寫。',
       },
       {
         icon: Hash,

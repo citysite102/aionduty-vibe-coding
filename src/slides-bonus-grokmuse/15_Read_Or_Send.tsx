@@ -16,6 +16,12 @@ import { SourceFoot, SRC } from './_Source';
  *      separate agent from your Muse.」「Muse proposes actions, but only Sentinel can
  *      grant permission to perform an action.」
  *
+ * **Sentinel 管的是「所有對外動作」，不是只有信**（2026-12-27，product-truth 複查）。
+ * 原文是「Every interaction with the outside world runs through a Sentinel, which is
+ * a separate agent from your Muse」。舊版寫「處理信件的程式和檢查權限的程式分開」，
+ * 那個「處理信件的程式」並不存在，信就是 Muse 在處理；而且講窄了反而吃虧，
+ * 這一頁的結論正是「不要只靠助理自己判斷」。`01b` 生態系那一格同日改成同一個說法。
+ *
  * **「它判斷也可能出錯」這一句不要拿掉。** 審核設定是寫給模型看的規則，
  * 而模型每一次都要重新判斷一遍；少了這一句，整頁會讀起來像「設好就擋得住」（D-2 的過度承諾）。
  *
@@ -37,10 +43,10 @@ export default function SlideGmReadOrSend() {
           <AnimatedBlock stepIndex={2} className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-5">
             <div className="flex items-center gap-2">
               <UserRound size={16} className="text-sky-300 shrink-0" aria-hidden="true" />
-              <span className="text-base font-bold text-sky-100">Muse：檢查權限的程式是另一支</span>
+              <span className="text-base font-bold text-sky-100">Muse：對外的動作都要過 Sentinel</span>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              處理信件的程式和檢查權限的程式分開，後者叫 Sentinel。Muse 想透過信箱服務寄信的時候，
+              每一個對外的動作都要先過 Sentinel，它是跟 Muse 分開的另一支程式。Muse 想透過信箱服務寄信的時候，
               <strong className="text-slate-100">Sentinel 會看你同意了哪些操作</strong>
               ，再決定要不要先問你。
             </p>

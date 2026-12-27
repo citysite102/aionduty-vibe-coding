@@ -97,7 +97,7 @@ const CELLS: Cell[] = [
     items: [
       '資料來源：Instagram 的收藏、WhatsApp 的對話，都是 Meta 自家的',
       '底層模型：Spark 小而快；Wonder 會跨對話記住重點，卡住的時候換個方法再試',
-      '權限檢查：Sentinel 是另一支程式，跟處理信件的那一支分開',
+      '權限檢查：每一個對外的動作都要過 Sentinel，它跟 Muse 是分開的兩支',
     ],
   },
 ];
