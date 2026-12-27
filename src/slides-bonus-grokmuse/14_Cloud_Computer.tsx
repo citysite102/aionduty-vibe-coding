@@ -75,7 +75,7 @@ export default function SlideGmCloudComputer() {
           tone="warn"
           label="要分開處理私人和公司資料"
           stepIndex={4}
-          footnote="出處的界線：Grok Bot 的文件說明不同使用者各有 Firecracker microVM；Muse Network 的沙箱限制的是對話處理，不能由此推論每個任務都會建立一台新的虛擬機。"
+          footnote="出處的界線：Grok Bot 的文件說明每一個使用者各有一台自己的虛擬機（文件上寫的是 Firecracker microVM，就是上面說的那種遠端電腦）；Muse Network 的沙箱限制的是對話處理，不能由此推論每個任務都會建立一台新的虛擬機。"
         >
           靠「開兩個 Bot」分不開。真的要分開，
           <strong className="text-slate-100">用公司核准的獨立帳號和環境</strong>。

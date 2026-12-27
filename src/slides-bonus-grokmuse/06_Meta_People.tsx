@@ -20,7 +20,7 @@ const PEOPLE = [
     area: '模型',
     name: 'Alexandr Wang',
     from: <>訓練資料服務公司 <Src to="scaleNextPhase">Scale AI</Src> 創辦人</>,
-    role: '擔任 Meta 第一任 AI 長，帶領 Meta Superintelligence Labs。Meta 投資了 Scale AI，而 Scale AI 仍然獨立經營。',
+    role: <>擔任 Meta 第一任 AI 長，帶領 Meta 的 AI 研究單位 <Src to="metaWang">Meta Superintelligence Labs</Src>。Meta 投資了 Scale AI，而 Scale AI 仍然獨立經營。</>,
   },
   {
     icon: AppWindow,
