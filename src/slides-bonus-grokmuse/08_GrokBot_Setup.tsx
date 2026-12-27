@@ -12,6 +12,14 @@ import { SourceFoot, SRC } from './_Source';
  * Gary Chen 那一支教學影片拿來當示範順序的參考，操作名稱以官方文件為準，
  * 所以它掛在二手來源那一欄。
  *
+ * **2026-12-27 補上「它不會知道你的庫存」（講師）。** 他的原話是「我有點看不懂為什麼要用
+ * Grok Bot，然後像是這種資訊為什麼 Grok 會知道呀」。前幾版從頭到尾沒有回答這一題：
+ * 畫面上寫著「倉庫還有沒有 30 箱」「今天的截單趕不趕得上」，讀起來像 Bot 會去查，
+ * 但這一疊刻意不連任何系統，它讀得到的只有貼進去的四則訊息。
+ * **這一段不要刪掉改成賣點**，不然整個工作案例的前提就是假的。
+ * 它真正做的事寫在那個 `Callout`：核對、指出還缺誰，而不是去知道。
+ * 連進系統才會自己去看，那一步在 `12_Skill_Routine` 與 `19_Appendix`。
+ *
  * **「偶爾查一次，用主要的 Bot 就可以」這一句要留著。** 少了它，
  * 整頁會變成在教每個人都去開第二個 Bot，而大部分學員根本用不到。
  *
@@ -33,7 +41,7 @@ const STEPS = [
   {
     icon: Inbox,
     head: '先不連訂單系統或通訊軟體',
-    body: '把四則模擬訊息直接貼給它，請它判斷能不能答應客人。',
+    body: '把四則模擬訊息直接貼給它。這一輪要確認的是它會不會算，不是它查得多快。',
   },
 ];
 
@@ -44,8 +52,10 @@ export default function SlideGmGrokSetup() {
     <SlideLayout title="建立一個專門查到貨的「訂單助理」" subtitle="Grok Bot" icon={Bot}>
       <div className="min-h-full max-w-6xl mx-auto flex flex-col gap-4">
         <AnimatedBlock stepIndex={1} as="p" className="text-base leading-relaxed text-slate-300">
-          去年講 Grok 的時候，示範的是去 X 上面找最近在討論什麼。今天要建的是
-          <strong className="text-slate-100">一個只負責到貨查詢的 Bot</strong>。
+          去年講 Grok 的時候，示範的是去 X 上面找最近在討論什麼。今天要建一個只負責到貨查詢的 Bot。
+          先說清楚一件事：
+          <strong className="text-slate-100">它不會知道你的庫存</strong>
+          ，它讀得到的只有你貼給它的，或你之後授權它連進去的系統。
         </AnimatedBlock>
 
         <AnimatedBlock stepIndex={2}>
@@ -66,13 +76,13 @@ export default function SlideGmGrokSetup() {
 
         <Callout
           tone="focus"
-          label="交代工作的時候要寫進去的"
+          label="那它到底幫你做什麼"
           stepIndex={3}
-          footnote="按鈕名稱看方案：桌面版可以選 New Bot，團隊帳號按加號之後選 Create a Bot。以你螢幕上的為準。"
+          footnote="要它自己去看而不是等你貼，得把它接進訂單系統或出貨頻道，那是後面 Routine 在做的事。按鈕名稱看方案：桌面版可以選 New Bot，團隊帳號按加號之後選 Create a Bot。"
         >
-          要檢查哪幾件事、
-          <strong className="text-slate-100">不確定的時候要告訴我去問誰</strong>
-          ，還有這一輪只做模擬、不聯絡任何人。
+          四個人都回了之後，拿客人要的那個條件回頭核對一次，
+          <strong className="text-slate-100">講出還差哪一個、該去問誰</strong>
+          。一張單自己對比較快；它划得來的地方是同一類的單一直來。
         </Callout>
 
         <AnimatedBlock stepIndex={4}>
