@@ -206,6 +206,7 @@ import Slide33 from './slides/33_Outro';
 import SlideDivCases from './slides/29_Div_Cases';
 import { REPLACEMENTS } from './slides-recorded/registry';
 import { BONUS_SLIDES, BONUS_TITLE } from './slides-bonus';
+import { GROKMUSE_SLIDES, GROKMUSE_TITLE } from './slides-bonus-grokmuse';
 import { UNIT_DEFS } from './courseUnits';
 
 const LIVE_TITLES = [
@@ -607,13 +608,23 @@ const PARAMS = new URLSearchParams(typeof window === 'undefined' ? '' : window.l
 const IS_CLEAN = PARAMS.get('clean') === '1';
 
 /**
- * ?deck=bonus 整疊換成補充單元（`src/slides-bonus/`）。
+ * ?deck=<key> 整疊換成一份補充單元。加一疊就在 DECKS 多一筆，別的地方都不用動。
  *
- * 它刻意不插進 LIVE_SLIDES：主簡報的頁碼、REPLACEMENTS 的 key、UNIT_DEFS 的 live
- * 與四十份逐字稿的絕對頁碼全部靠 index 對齊（B-1），而那一疊跟八個章節沒有依賴關係。
+ * 它們刻意不插進 LIVE_SLIDES：主簡報的頁碼、REPLACEMENTS 的 key、UNIT_DEFS 的 live
+ * 與四十份逐字稿的絕對頁碼全部靠 index 對齊（B-1），而這些疊跟九個章節沒有依賴關係。
  * 走一個分支，底下的 ENTRIES、SECTIONS、UNITS 三個衍生值各自換一份。
+ *
+ * `unitId` 是右上角那個「單元 X-Y」記號要印的編號。bonus 那一疊沒有對應的課程編號，
+ * 所以用「補-1」；grokmuse 那一疊是 AI On Duty 第一堂課程的單元 4-9，就印 4-9。
  */
-const IS_BONUS = PARAMS.get('deck') === 'bonus';
+const DECKS = {
+  bonus: { title: BONUS_TITLE, slides: BONUS_SLIDES, unitId: '補-1' },
+  grokmuse: { title: GROKMUSE_TITLE, slides: GROKMUSE_SLIDES, unitId: '4-9' },
+} as const;
+
+const DECK = DECKS[(PARAMS.get('deck') ?? '') as keyof typeof DECKS] as
+  | { title: string; slides: { Component: React.ComponentType; title: string }[]; unitId: string }
+  | undefined;
 
 /**
  * 每一節的起點，寫的是「原始頁」在 LIVE_SLIDES 的 index。
@@ -651,8 +662,8 @@ const MAIN_ENTRIES = LIVE_SLIDES.flatMap((Component, i) => {
 });
 
 /** 實際播放的序列。補充單元沒有拆頁，一頁就是一頁。 */
-const ENTRIES = IS_BONUS
-  ? BONUS_SLIDES.map((b, i) => ({ Component: b.Component, title: b.title, liveIndex: i, part: 0 }))
+const ENTRIES = DECK
+  ? DECK.slides.map((b, i) => ({ Component: b.Component, title: b.title, liveIndex: i, part: 0 }))
   : MAIN_ENTRIES;
 
 const SLIDES = ENTRIES.map((e) => e.Component);
@@ -670,8 +681,8 @@ const INITIAL_STEP = Number.isFinite(REQUESTED_STEP) ? Math.max(Math.trunc(REQUE
  * 2026-10-27 之前最後一頁（結語）是刻意落在外面、自成第九章的，
  * 現在結語併進整合專案實戰那一節，補充單元才是最後一節，那個特例跟著拿掉。
  */
-const SECTIONS = IS_BONUS
-  ? [{ label: BONUS_TITLE, from: 0, to: ENTRIES.length }]
+const SECTIONS = DECK
+  ? [{ label: DECK.title, from: 0, to: ENTRIES.length }]
   : SECTION_DEFS.map((def, i) => {
   const next = SECTION_DEFS[i + 1];
   return {
@@ -688,14 +699,14 @@ const SECTIONS = IS_BONUS
  * 有沒有指錯頁由 npm run check:slides 拿 anchor 比對。
  */
 const CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
-const UNITS = IS_BONUS
+const UNITS = DECK
   ? [
       {
-        id: '補-1',
-        title: BONUS_TITLE,
+        id: DECK.unitId,
+        title: DECK.title,
         from: 0,
         to: ENTRIES.length - 1,
-        chapterLabel: BONUS_TITLE,
+        chapterLabel: DECK.title,
         isChapterHead: true,
         chapterName: '補充',
       },
