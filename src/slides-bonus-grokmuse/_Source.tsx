@@ -130,6 +130,11 @@ export const SRC = {
   },
   grokBotIntro: { label: 'grok.com：Grok Bot 工作環境', url: 'https://grok.com/news/introducing-grok-bot' },
   grokBotDocs: { label: 'docs.grok.com/grok-bot/bots', url: 'https://docs.grok.com/grok-bot/bots' },
+  grokPricing: {
+    label: 'docs.grok.com：X 訂閱價目',
+    url: 'https://docs.grok.com/x-subscription/pricing',
+  },
+  grokBotFaq: { label: 'docs.grok.com：Grok Bot FAQ', url: 'https://docs.grok.com/grok-bot/faq' },
   grokBotOverview: {
     label: 'docs.grok.com：Grok Bot 總覽',
     url: 'https://docs.grok.com/grok-bot/overview',

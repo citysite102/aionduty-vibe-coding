@@ -60,7 +60,7 @@ export default function SlideGmAppendix() {
         </AnimatedBlock>
 
         <Callout tone="warn" label="啟用之前" stepIndex={4}>
-          打開 When to run 確認觸發條件。有 Test 就先測試，再分別送出兩則模擬更新，
+          打開 When to run 確認觸發條件。有 Test 就先測試，但官方文件寫明測試會真的執行：它會開網站、改檔案、呼叫已連接的工具。接著分別送出兩則模擬更新，
           <strong className="text-slate-100">另外加送一則其他訂單的訊息，檢查它會不會誤報</strong>
           。演練完把這個 Routine 停用。
         </Callout>

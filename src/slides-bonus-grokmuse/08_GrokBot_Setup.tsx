@@ -30,8 +30,8 @@ import { SourceFoot, SRC } from './_Source';
 const STEPS = [
   {
     icon: Bot,
-    head: '第一次登入會有一個主要的 Bot',
-    body: '偶爾查一次到貨，用它就夠，不必另外建。',
+    head: '方案到 Premium 以上，登入就有一個主要的 Bot',
+    body: '偶爾查一次到貨，用它就夠，不必另外建。Free 與 Plus 沒有這個 Bot。',
     },
   {
     icon: Plus,

@@ -44,9 +44,9 @@ export default function SlideGmReadOrSend() {
               <span className="text-base font-bold text-indigo-100">Grok Bot：自己寫一條審核規則</span>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              開啟 Auto Review 之後，可以寫一條規則：「回覆外部客人之前先問我」。
+              Auto Review 預設就是開的，成員可以關掉。開著的時候可以寫一條規則：「回覆外部客人之前先問我」。
               <strong className="text-slate-100">它判斷也可能出錯</strong>
-              ，因為每一次都是重新讀一遍規則再決定。
+              ，官方文件自己寫著那是模型的判斷，要搭配不依賴模型的設定一起用。
             </p>
           </AnimatedBlock>
         </div>
@@ -57,7 +57,7 @@ export default function SlideGmReadOrSend() {
           ，不要只靠助理自己判斷。用模擬資料看草稿就夠，不必為了演練把真的信箱授權出去。
         </Callout>
 
-        <SourceFoot links={[SRC.museSecurity, SRC.grokApprovals]} />
+        <SourceFoot links={[SRC.museSecurity, SRC.grokApprovals]} checked="2026-12-27" />
       </div>
     </SlideLayout>
   );

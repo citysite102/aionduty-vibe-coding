@@ -15,15 +15,24 @@ import { SourceFoot, SRC } from './_Source';
  *   Muse 台灣　zh-tw.facebook.com：「Muse 即日起在台灣推出，可透過 iOS 或 Android App，
  *              以及官方網站 Muse.ai 使用。」「多數日常功能可免費使用，另有付費訂閱方案。」
  *              **官方沒有公布價格**，所以畫面上也不要寫數字。
+ *   方案價格　 docs.grok.com/x-subscription/pricing：Free 0、Plus 8、Premium 30、
+ *              Super 100、Ultra 200 美元一個月。
+ *   誰有 Bot　 docs.grok.com/grok-bot/faq：「Grok Bot is included on Premium, Super,
+ *              and Ultra, for individuals and team seats; Plus and Free don't include it.」
  *   Team Bot　 docs.grok.com/grok-bot/team-bots：「a Team or Enterprise plan and at least
- *              one other person on your team」。同一頁**沒有寫**個人方案的價格，
- *              也**沒有寫**可以建幾個 Bot 的上限，所以畫面上寫「文件沒有寫」，不要自己填。
+ *              one other person on your team」
  *   Slack　　　docs.grok.com/grok-bot/routine-triggers：「For Slack, invite the Grok Build
  *              app to the channel, or the Bot itself if it has its own Slack app;
  *              without it, the trigger never runs.」
  *
- * **「文件沒有寫」這幾個字要留著。** 寫「依方案而定」會讓讀者以為是他沒找到；
- * 寫明官方沒寫，他才知道要去問業務而不是繼續翻文件。
+ * **2026-12-27 這一頁修過一次大的，別再犯：** 第一版寫「個人方案的價格、免費能不能建 Bot，
+ * 官方文件都沒有寫」，而那兩件在 `x-subscription/pricing` 與 `grok-bot/faq` 上寫得清清楚楚。
+ * 「文件沒有寫」是個很好用的句型，但**用之前要真的開過那幾頁**，否則它會把學員推去問業務
+ * 一件官方頁第一行就寫著的事，而他一點進去就知道講義在亂講。
+ * 現在整疊真的「沒有寫」的只剩一件：可以建幾個 Bot（bots、faq、x-subscription/grok-bot 三頁都沒有）。
+ *
+ * **Free 與 Plus 沒有 Grok Bot 這件事要留在「怎麼開」那一列。** 它是整疊 Grok Bot
+ * 那一半的入口，學員照舊版「登入就有一個主要的 Bot」去開，畫面上什麼都不會有。
  */
 const SIDES = [
   {
@@ -41,11 +50,11 @@ const SIDES = [
     name: 'Grok Bot',
     mine: false,
     rows: [
-      { icon: DoorOpen, k: '怎麼開', v: '登入就有一個主要的 Bot。左邊有沒有加號，就是你這個方案建不建得了專責的 Bot。' },
+      { icon: DoorOpen, k: '怎麼開', v: '方案要到 Premium 以上，登入才有那個主要的 Bot。Free 與 Plus 沒有。' },
       {
         icon: CreditCard,
         k: '費用',
-        v: '個人方案的價格、免費方案能不能建 Bot，官方文件都沒有寫。Team Bot 另外要 Team 或 Enterprise 方案，而且團隊裡至少要有另一個人。',
+        v: 'X 訂閱分五階：Free 0、Plus 8、Premium 30、Super 100、Ultra 200 美元一個月，Grok Bot 要 Premium 以上。Team Bot 另外要 Team 或 Enterprise 方案，而且團隊裡至少要有另一個人。可以建幾個 Bot，官方文件沒有寫。',
       },
       {
         icon: Hash,
@@ -96,11 +105,11 @@ export default function SlideGmSetup() {
 
         <Callout tone="warn" label="價格與開放地區會改" stepIndex={3}>
           <strong className="text-slate-100">要報價給主管之前，先回官方頁確認一次</strong>
-          。這一頁沒有任何價格，不要拿它當報價依據。
+          。價格會改，這一頁的數字是 2026 年 12 月抄的。
         </Callout>
 
         <SourceFoot
-          links={[SRC.museTaiwan, SRC.grokTeamBots, SRC.grokTriggers]}
+          links={[SRC.museTaiwan, SRC.grokPricing, SRC.grokBotFaq, SRC.grokTeamBots, SRC.grokTriggers]}
           checked="2026-12-27"
         />
       </div>

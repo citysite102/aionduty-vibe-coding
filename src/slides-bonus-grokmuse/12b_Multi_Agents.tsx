@@ -21,9 +21,9 @@ import { SourceFoot, SRC } from './_Source';
  * 而前面那張單從頭到尾只用了一個。
  */
 const WORKERS = [
-  { icon: Package, name: '庫存 Bot', ask: '120 箱湊不湊得齊？', from: '本倉的量，加上別的倉調得過來的數量' },
-  { icon: Truck, name: '物流 Bot', ask: '分兩批送，各幾天到？', from: '配送天數與地區加天' },
-  { icon: Headset, name: '客服 Bot', ask: '客人接不接受分批？', from: '過去的往來紀錄' },
+  { icon: Package, name: '庫存 Bot', ask: '120 箱湊不湊得齊？', from: '要的是本倉與其他倉的庫存表' },
+  { icon: Truck, name: '物流 Bot', ask: '分兩批送，各幾天到？', from: '要的是配送天數與地區加天的表' },
+  { icon: Headset, name: '客服 Bot', ask: '客人接不接受分批？', from: '要的是這個客人過去的往來紀錄' },
 ];
 
 const PROMPT = `客人把這批從 30 箱加到 120 箱，仍然要週五前到。請分成三件事同時查：一、120 箱湊不湊得齊，不夠的話差多少。二、如果分兩批送，各自幾天到。三、過去這個客人接不接受分批到貨。三邊查完再彙整成一句判斷，缺資料就列出要問誰。只做模擬，不聯絡任何人、不回覆客人。`;
@@ -79,6 +79,11 @@ export default function SlideGmMultiAgents() {
           三個 Bot 在 Grok Bot 的同一個群組裡交接，
           <strong className="text-slate-100">主要的 Bot 把三邊的答案併成一句判斷回給我</strong>
           ：90 箱今天出得掉，剩下 30 箱要從別的倉調過來，客人過去接受過分批。
+          <span className="mt-2 block text-sm text-slate-400">
+            這三個 Bot 一樣只讀得到你給它的東西。上面這一句是把三份模擬資料併起來的結果，
+            <strong className="text-slate-200">不是它自己去倉庫查的</strong>
+            。要它自己去查，得先把對應的系統接給每一個 Bot。
+          </span>
         </AnimatedBlock>
 
         <Callout tone="warn" label="什麼時候不用拆" stepIndex={5}>
