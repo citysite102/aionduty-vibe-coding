@@ -2,7 +2,7 @@ import { Network, Repeat2, EyeOff, UserCheck, TriangleAlert } from 'lucide-react
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
 import { CopyBlock } from '../components/CopyBlock';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * Muse Network：兩個人的 Muse 互相聯絡。
@@ -41,7 +41,7 @@ export default function SlideGmMuseNetwork() {
       <div className="min-h-full max-w-6xl mx-auto flex flex-col gap-3">
         <AnimatedBlock stepIndex={1} as="p" className="text-base leading-relaxed text-slate-300">
           清單上剩兩家，還要確認朋友週日中午有沒有空。
-          <strong className="text-slate-100">十二月推出的 Muse Network，讓兩個人的 Muse 直接對時間</strong>
+          <strong className="text-slate-100">十二月推出的 <Src to="museNetwork">Muse Network</Src>，讓兩個人的 Muse 直接對時間</strong>
           。
         </AnimatedBlock>
 

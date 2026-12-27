@@ -1,7 +1,7 @@
 import { Send, ShieldCheck, UserRound, Bot } from 'lucide-react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * 讀信跟寄信是兩種權限，有沒有沙箱回答不了這一題。
@@ -46,7 +46,7 @@ export default function SlideGmReadOrSend() {
               <span className="text-base font-bold text-sky-100">Muse：對外的動作都要過 Sentinel</span>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              每一個對外的動作都要先過 Sentinel，它是跟 Muse 分開的另一支程式。Muse 想透過信箱服務寄信的時候，
+              每一個對外的動作都要先過 <Src to="museSecurity">Sentinel</Src>，它是跟 Muse 分開的另一支程式。Muse 想透過信箱服務寄信的時候，
               <strong className="text-slate-100">Sentinel 會看你同意了哪些操作</strong>
               ，再決定要不要先問你。
             </p>
@@ -58,7 +58,7 @@ export default function SlideGmReadOrSend() {
               <span className="text-base font-bold text-indigo-100">Grok Bot：自己寫一條審核規則</span>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              Auto Review 預設就是開的，成員可以關掉。開著的時候可以寫一條規則：「回覆外部客人之前先問我」。
+              <Src to="grokApprovals">Auto Review</Src> 預設就是開的，成員可以關掉。開著的時候可以寫一條規則：「回覆外部客人之前先問我」。
               <strong className="text-slate-100">它判斷也可能出錯</strong>
               ，官方文件自己寫著那是模型的判斷，要搭配不依賴模型的設定一起用。
             </p>

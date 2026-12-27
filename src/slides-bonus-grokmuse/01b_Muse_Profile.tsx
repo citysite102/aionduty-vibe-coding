@@ -1,6 +1,7 @@
 import { UserRound, Crosshair, Zap, ClipboardList, Boxes } from 'lucide-react';
+import type React from 'react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 import museMascot from '../../assets/grokmuse/muse-mascot.jpg';
 
 /**
@@ -53,7 +54,7 @@ type Cell = {
   head: string;
   tag?: string;
   point: string;
-  items: string[];
+  items: React.ReactNode[];
   lead?: boolean;
 };
 
@@ -76,9 +77,11 @@ const CELLS: Cell[] = [
     point: '說一句話交代，它在自己的雲端電腦上把事情做完。',
     items: [
       '在 WhatsApp 裡就能直接跟它講，不用再開一個 app',
-      '經你同意之後，看得到 Instagram 的收藏',
+      <>經你同意之後，看得到 <Src to="museIntro">Instagram 的收藏</Src></>,
       '有自己的瀏覽器會去查資料，筆電闔上之後也還在查',
-      'Muse Network：兩個人的 Muse 可以互相聯絡',
+      <>
+        <Src to="museNetwork">Muse Network</Src>：兩個人的 Muse 可以互相聯絡
+      </>,
     ],
   },
   {
@@ -96,8 +99,14 @@ const CELLS: Cell[] = [
     point: '它接的是你的生活帳號，所以那些資料不用再貼一次給它。',
     items: [
       '資料來源：Instagram 的收藏、WhatsApp 的對話，都是 Meta 自家的',
-      '底層模型：Spark 小而快；Wonder 會跨對話記住重點，卡住的時候換個方法再試',
-      '權限檢查：每一個對外的動作都要過 Sentinel，它跟 Muse 是分開的兩支',
+      <>
+        底層模型：<Src to="museSpark">Spark</Src> 小而快；
+        <Src to="museWonder">Wonder</Src> 會跨對話記住重點，卡住的時候換個方法再試
+      </>,
+      <>
+        權限檢查：每一個對外的動作都要過 <Src to="museSecurity">Sentinel</Src>，
+        它跟 Muse 是分開的兩支
+      </>,
     ],
   },
 ];
@@ -148,8 +157,8 @@ export default function SlideGmMuseProfile() {
                   {c.point}
                 </p>
                 <ul className="mt-1.5 space-y-1">
-                  {c.items.map((it) => (
-                    <li key={it} className="text-sm leading-relaxed text-slate-400">
+                  {c.items.map((it, k) => (
+                    <li key={k} className="text-sm leading-relaxed text-slate-400">
                       {it}
                     </li>
                   ))}

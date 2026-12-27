@@ -4,7 +4,7 @@ import { AskFirst } from '../components/AskFirst';
 import { Callout } from '../components/Callout';
 import { CopyBlock } from '../components/CopyBlock';
 import { LiveDemo } from '../components/LiveDemo';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * Muse 的日常示範：把 Instagram 收藏的店，整理成一份地圖清單。
@@ -30,7 +30,7 @@ import { SourceFoot, SRC } from './_Source';
  */
 const ABILITIES = [
   { icon: MessageSquare, title: '用說的交代事情', body: '在 WhatsApp 裡就能直接跟它講。' },
-  { icon: Instagram, title: '經你同意看得到收藏', body: '哪些 app 連進來、連到什麼程度，一條一條自己選。' },
+  { icon: Instagram, title: '經你同意看得到收藏', body: <>哪些 app 連進來、連到什麼程度，<Src to="museSafety">一條一條自己選</Src>。</> },
   { icon: Server, title: '自己的雲端電腦', body: '裡面有瀏覽器，它自己去查營業時間，筆電闔上之後也還在查。' },
 ];
 

@@ -1,3 +1,5 @@
+import type React from 'react';
+
 /**
  * 出處列。這一疊的每一個「有外部事實」的頁面都掛一條。
  *
@@ -15,6 +17,35 @@
  *   第三方轉載（紐約時報那篇是從 indianexpress 讀到的）
  *   教學影片（Gary Chen 那一支，拿它當示範順序的參考，操作名稱以官方文件為準）
  */
+/**
+ * 行內的專有名詞連結。`Muse Network`、`Sentinel`、`Skills` 這種名字，
+ * 點一下就開官方頁。
+ *
+ * **跟 `SourceFoot` 不衝突，兩個都要留。** 底下那一條給的是「這一頁的事實是哪幾頁來的、
+ * 什麼時候查的」，行內連結給的是「我讀到這個名字，想立刻知道它是什麼」。
+ * 學員拿到的是一份會繼續更新的網頁版，這兩種需求都真的會發生。
+ *
+ * **樣式刻意很安靜**：字色沿用上下文（不染 sky），只有一條虛線底線，滑過去才變色。
+ * 整頁二十幾個名詞如果每一個都是藍字，畫面會變成一片連結，而且會吃掉
+ * 一頁兩個強調色的額度（A-1）。
+ *
+ * **一頁同一個名詞只連第一次。** 同一個字出現三次就連三次，讀起來像廣告。
+ *
+ * 網址一律從 `SRC` 取，不要在頁面裡手打，理由跟 `SourceFoot` 同一條。
+ */
+export function Src({ to, children }: { to: keyof typeof SRC; children: React.ReactNode }) {
+  return (
+    <a
+      href={SRC[to].url}
+      target="_blank"
+      rel="noreferrer"
+      className="underline decoration-dotted decoration-slate-600 underline-offset-4 transition-colors hover:text-sky-300 hover:decoration-sky-400"
+    >
+      {children}
+    </a>
+  );
+}
+
 export function SourceFoot({
   links,
   checked = '2026-12',

@@ -2,7 +2,7 @@ import { Repeat, BookmarkPlus, Clock4 } from 'lucide-react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
 import { CopyBlock } from '../components/CopyBlock';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * 把剛才的檢查方法存起來（Skill），再決定什麼時候請它跑（Routine）。
@@ -19,13 +19,13 @@ const ROUNDS = [
   {
     icon: BookmarkPlus,
     tag: '第一次',
-    head: '確認它抓得到多出來的那一天，再存成 Skill',
+    head: <>確認它抓得到多出來的那一天，再存成 <Src to="grokSkills">Skill</Src></>,
     body: '先用「明天早上備好」那一則測過，它有發現差一天，這份檢查方法才值得存起來重複用。',
   },
   {
     icon: Clock4,
     tag: '第二次',
-    head: '設 Routine，決定什麼時候讓這一套自己跑一次',
+    head: <>設 <Src to="grokTriggers">Routine</Src>，決定什麼時候讓這一套自己跑一次</>,
     body: '可以每天固定時間檢查，也可以等團隊通訊軟體 Slack 裡出現新的庫存訊息才啟動。',
   },
 ];

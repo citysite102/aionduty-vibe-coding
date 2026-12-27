@@ -1,6 +1,6 @@
 import { Users, Cpu, AppWindow, Building2 } from 'lucide-react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * 要做出那個排課助理，Meta 找了三組人：模型、產品、企業平台。
@@ -19,7 +19,7 @@ const PEOPLE = [
     icon: Cpu,
     area: '模型',
     name: 'Alexandr Wang',
-    from: '訓練資料服務公司 Scale AI 創辦人',
+    from: <>訓練資料服務公司 <Src to="scaleNextPhase">Scale AI</Src> 創辦人</>,
     role: '擔任 Meta 第一任 AI 長，帶領 Meta Superintelligence Labs。Meta 投資了 Scale AI，而 Scale AI 仍然獨立經營。',
   },
   {
@@ -34,7 +34,7 @@ const PEOPLE = [
     area: '企業平台',
     name: 'CJ Desai',
     from: '資料庫公司 MongoDB 前執行長',
-    role: '負責企業平台，也就是公司要怎麼把 Muse 這類服務用在自己的工作裡。',
+    role: <>負責<Src to="metaEnterprise">企業平台</Src>，也就是公司要怎麼把 Muse 這類服務用在自己的工作裡。</>,
   },
 ];
 

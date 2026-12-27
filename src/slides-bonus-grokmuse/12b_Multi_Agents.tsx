@@ -2,7 +2,7 @@ import { Share2, Bot, Package, Truck, Headset } from 'lucide-react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
 import { CopyBlock } from '../components/CopyBlock';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * Grok Bot 的多個 Bot 協作：主要的 Bot 分派給三個專責 Bot，它們在同一個群組裡對話。
@@ -114,7 +114,7 @@ export default function SlideGmMultiAgents() {
           stepIndex={4}
           className="rounded-xl border border-slate-800 bg-slate-950 px-5 py-3 text-sm leading-relaxed text-slate-300"
         >
-          三個 Bot 在 Grok Bot 的同一個群組裡交接，
+          三個 Bot 在 Grok Bot 的同一個<Src to="grokChat">群組</Src>裡交接，
           <strong className="text-slate-100">主要的 Bot 把三邊的答案併成一句判斷回給我</strong>
           ：本倉有 90 箱，剩下 30 箱要從二倉調過來，客人過去接受過分批。
           <span className="mt-2 block text-sm text-slate-400">

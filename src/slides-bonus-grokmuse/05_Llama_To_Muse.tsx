@@ -1,6 +1,6 @@
 import { Boxes, Cpu, UserRound } from 'lucide-react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * 去年這門課介紹 Llama 講的是模型與自架服務，今年講的是一個每天打開來用的產品。
@@ -29,7 +29,7 @@ export default function SlideGmLlamaToMuse() {
             <div className="font-mono text-xs uppercase tracking-widest text-slate-500">去年講的</div>
             <p className="mt-2 text-base font-bold text-slate-200">模型下載與自己架一套服務</p>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              有人拿 Llama 做了一套餐廳訂位系統。我每天打開的是那套 App，
+              有人拿 <Src to="llamaModels">Llama</Src> 做了一套餐廳訂位系統。我每天打開的是那套 App，
               <strong className="text-slate-200">可能不知道底下跑的是哪個模型</strong>。
             </p>
           </AnimatedBlock>
@@ -38,7 +38,7 @@ export default function SlideGmLlamaToMuse() {
             <div className="font-mono text-xs uppercase tracking-widest text-sky-400">今年多出來的</div>
             <p className="mt-2 text-base font-bold text-sky-100">Meta 自己做了一個我每天用的產品</p>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              祖克柏談的「個人超級智慧」，拿剛才那頓飯來說就是：
+              祖克柏談的<Src to="metaFuture">「個人超級智慧」</Src>，拿剛才那頓飯來說就是：
               <strong className="text-slate-100">它知道我不吃辣、懶得開車超過半小時，也知道哪些事要先問過我</strong>。
             </p>
           </AnimatedBlock>

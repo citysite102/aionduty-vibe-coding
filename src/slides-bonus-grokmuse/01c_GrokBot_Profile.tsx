@@ -1,6 +1,7 @@
 import { Bot, Crosshair, Zap, ClipboardList, Boxes } from 'lucide-react';
+import type React from 'react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 import grokBotLogo from '../../assets/grokmuse/grok-bot-logo.jpg';
 
 /**
@@ -45,7 +46,7 @@ type Cell = {
   head: string;
   tag?: string;
   point: string;
-  items: string[];
+  items: React.ReactNode[];
   lead?: boolean;
 };
 
@@ -67,10 +68,18 @@ const CELLS: Cell[] = [
     head: '關鍵能力',
     point: '一次交代清楚，之後它可以照同一套重複跑。',
     items: [
-      'Skills：把做法存起來，下次照同一套走',
-      'Routines：固定時間、或某個訊息出現時自己啟動',
-      'Approvals：寄出去、改系統這種動作之前先問你',
-      'Team Bots：整個團隊共用同一個 Bot',
+      <>
+        <Src to="grokSkills">Skills</Src>：把做法存起來，下次照同一套走
+      </>,
+      <>
+        <Src to="grokTriggers">Routines</Src>：固定時間、或某個訊息出現時自己啟動
+      </>,
+      <>
+        <Src to="grokApprovals">Approvals</Src>：寄出去、改系統這種動作之前先問你
+      </>,
+      <>
+        <Src to="grokTeamBots">Team Bots</Src>：整個團隊共用同一個 Bot
+      </>,
     ],
   },
   {
@@ -88,7 +97,9 @@ const CELLS: Cell[] = [
     point: '它接的是你的工作軟體，用自己那台電腦登入進去做事。',
     items: [
       '連得進去的工具：雲端硬碟、行事曆、信箱、Slack、Notion，跟人一樣用介面操作',
-      '同帳號的其他 Bot：共用一台電腦，檔案彼此看得到',
+      <>
+        <Src to="grokTeams">同帳號的其他 Bot</Src>：共用一台電腦，檔案彼此看得到
+      </>,
       '自家的 X 平台：即時的貼文與討論，去年示範的就是這個',
     ],
   },
@@ -136,8 +147,8 @@ export default function SlideGmGrokProfile() {
                   {c.point}
                 </p>
                 <ul className="mt-1.5 space-y-1">
-                  {c.items.map((it) => (
-                    <li key={it} className="text-sm leading-relaxed text-slate-400">
+                  {c.items.map((it, k) => (
+                    <li key={k} className="text-sm leading-relaxed text-slate-400">
                       {it}
                     </li>
                   ))}

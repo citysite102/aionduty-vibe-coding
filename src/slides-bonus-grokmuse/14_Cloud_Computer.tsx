@@ -1,7 +1,7 @@
 import { Server, HardDrive, Lock, UserRound, Bot } from 'lucide-react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * 雲端電腦配給誰：Muse 是一人一台，同一個帳號的兩個個人 Bot 則共用一台。
@@ -66,7 +66,7 @@ export default function SlideGmCloudComputer() {
             </div>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
               同一個帳號底下開兩個個人 Bot，它們用的是同一台雲端電腦。
-              <strong className="text-slate-100">上一個 Bot 留在電腦上的客人名單，要當作另一個也可能拿得到</strong>。
+              <strong className="text-slate-100">上一個 Bot 留在<Src to="grokTeams">那台電腦</Src>上的客人名單，要當作另一個也可能拿得到</strong>。
             </p>
           </AnimatedBlock>
         </div>

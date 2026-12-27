@@ -1,7 +1,7 @@
 import { KeyRound, UserRound, Bot, CreditCard, DoorOpen, Hash } from 'lucide-react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * 開始使用的條件：帳號、方案、要先接什麼。
@@ -47,7 +47,7 @@ const SIDES = [
     name: 'Meta Muse',
     mine: true,
     rows: [
-      { icon: DoorOpen, k: '怎麼開', v: 'iOS 或 Android App，也可以用官網 muse.ai。台灣已經開放。' },
+      { icon: DoorOpen, k: '怎麼開', v: <>iOS 或 Android App，也可以用官網 <Src to="museTaiwan">muse.ai</Src>。台灣已經開放。</> },
       { icon: CreditCard, k: '費用', v: '多數日常功能免費，另外有付費訂閱方案。官方沒有公布價格。' },
       { icon: Hash, k: '要先連什麼', v: '一開始不用。要它看行事曆或 Instagram 收藏時，一個 app 一條權限分開給。' },
     ],
@@ -61,12 +61,24 @@ const SIDES = [
       {
         icon: CreditCard,
         k: '費用',
-        v: 'X 訂閱五階，月繳 Free 0、Plus 8、Premium 30、Super 100、Ultra 200 美元；年繳便宜一些，Premium 是 300 美元一年。Team Bot 另外要 Team 或 Enterprise 方案，團隊裡至少要有另一個人，其中 Team 方案只能月繳。可以建幾個 Bot，官方文件沒有寫。',
+        v: (
+          <>
+            <Src to="grokPricing">X 訂閱五階</Src>，月繳 Free 0、Plus 8、Premium 30、Super 100、
+            Ultra 200 美元；年繳便宜一些，Premium 是 300 美元一年。
+            <Src to="grokTeamBots">Team Bot</Src> 另外要 Team 或 Enterprise 方案，
+            團隊裡至少要有另一個人，其中 Team 方案只能月繳。可以建幾個 Bot，官方文件沒有寫。
+          </>
+        ),
       },
       {
         icon: Hash,
         k: '要先連什麼',
-        v: '要讓 Routine 讀 Slack，得先把 Grok Build 的 app 邀進那個頻道，沒有邀進去觸發就不會跑。公司的 Slack 多半要工作區管理員才裝得了 app。',
+        v: (
+          <>
+            要讓 Routine 讀 Slack，得先把 <Src to="grokTriggers">Grok Build 的 app</Src>{' '}
+            邀進那個頻道，沒有邀進去觸發就不會跑。公司的 Slack 多半要工作區管理員才裝得了 app。
+          </>
+        ),
       },
     ],
   },

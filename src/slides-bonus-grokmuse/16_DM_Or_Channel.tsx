@@ -1,7 +1,7 @@
 import { Hash, MessageSquare, Server } from 'lucide-react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * 同一個 Team Bot，私訊跟頻道用的不是同一台雲端電腦。
@@ -18,7 +18,7 @@ import { SourceFoot, SRC } from './_Source';
 const PLACES = [
   {
     icon: MessageSquare,
-    where: '在 Slack 私訊 Team Bot',
+    where: <>在 Slack 私訊 <Src to="grokTeamBots">Team Bot</Src></>,
     which: '用我自己的 Grok Bot 雲端電腦',
   },
   {

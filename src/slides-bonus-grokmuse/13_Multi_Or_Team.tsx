@@ -1,7 +1,7 @@
 import { Users2, Split, Share2 } from 'lucide-react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * 兩種不同的需求：建好幾個 Bot 分工，跟跟同事共用同一個 Bot。
@@ -53,7 +53,7 @@ export default function SlideGmMultiOrTeam() {
           stepIndex={3}
           footnote="在 Slack 裡輸入個人的 @Bot 可能叫來各自的 Bot，示範時確認選到的是指定的那一個 Team Bot。"
         >
-          Team Bot 需要 Team 或 Enterprise 方案。
+          <Src to="grokTeamBots">Team Bot</Src> 需要 Team 或 Enterprise 方案。
         </Callout>
 
         <SourceFoot

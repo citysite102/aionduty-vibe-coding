@@ -1,7 +1,7 @@
 import { ShoppingCart, Mic, MessagesSquare, Wrench, Undo2 } from 'lucide-react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * Meta 這一年的四筆案子：兩筆是收購，兩筆常被寫成收購但不是。
@@ -19,12 +19,14 @@ import { SourceFoot, SRC } from './_Source';
 const BOUGHT = [
   {
     icon: Mic,
+    to: 'limitless' as const,
     name: 'Limitless',
     what: '穿戴裝置',
     body: '會議錄下來之後，可以回去把對方講過的那一段找出來。',
   },
   {
     icon: MessagesSquare,
+    to: 'tcMoltbook' as const,
     name: 'Moltbook',
     what: 'AI 代理的社群',
     body: '讓 AI 代理彼此互動的平台，2026 年初因為大量假貼文爆紅。',
@@ -34,12 +36,14 @@ const BOUGHT = [
 const MIXED_UP = [
   {
     icon: Wrench,
+    to: 'dreamer' as const,
     name: 'Dreamer',
     what: '團隊加入＋技術授權',
     body: '做 AI 代理的新創，上線成 beta 才一個月。創辦團隊整組進了 Meta Superintelligence Labs，技術授權給 Meta，公司本身沒有被買下來。',
   },
   {
     icon: Undo2,
+    to: 'apManus' as const,
     name: 'Manus',
     what: '宣布後撤銷',
     body: 'Meta 確實宣布過收購，後來交易撤銷，Manus 恢復獨立營運。',
@@ -66,7 +70,9 @@ export default function SlideGmMetaAcquisitions() {
               <div key={b.name} className="rounded-xl border border-slate-800 bg-slate-900 p-4">
                 <div className="flex items-baseline gap-2">
                   <b.icon size={15} className="translate-y-0.5 text-slate-500 shrink-0" aria-hidden="true" />
-                  <span className="text-base font-bold text-slate-100">{b.name}</span>
+                  <span className="text-base font-bold text-slate-100">
+                    <Src to={b.to}>{b.name}</Src>
+                  </span>
                   <span className="text-sm text-slate-500">{b.what}</span>
                 </div>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{b.body}</p>
@@ -85,7 +91,9 @@ export default function SlideGmMetaAcquisitions() {
               <div key={m.name} className="rounded-xl border border-slate-800 bg-slate-950 p-4">
                 <div className="flex items-baseline gap-2">
                   <m.icon size={15} className="translate-y-0.5 text-slate-500 shrink-0" aria-hidden="true" />
-                  <span className="text-base font-bold text-slate-100">{m.name}</span>
+                  <span className="text-base font-bold text-slate-100">
+                    <Src to={m.to}>{m.name}</Src>
+                  </span>
                   <span className="text-sm text-slate-500">{m.what}</span>
                 </div>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{m.body}</p>

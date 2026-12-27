@@ -2,7 +2,7 @@ import { ClipboardList } from 'lucide-react';
 import { SlideLayout, AnimatedBlock } from '../components/SlideLayout';
 import { Callout } from '../components/Callout';
 import { CopyBlock } from '../components/CopyBlock';
-import { SourceFoot, SRC } from './_Source';
+import { SourceFoot, Src, SRC } from './_Source';
 
 /**
  * 附錄：課前可以先自己跑一次的三則模擬更新，以及要測 Routine 時的草稿指令。
@@ -60,7 +60,7 @@ export default function SlideGmAppendix() {
         </AnimatedBlock>
 
         <Callout tone="warn" label="啟用之前" stepIndex={4}>
-          打開 When to run 確認觸發條件。有 Test 就先測試，但官方文件寫明測試會真的執行：它會開網站、改檔案、呼叫已連接的工具。接著分別送出兩則模擬更新，
+          打開 <Src to="grokTriggers">When to run</Src> 確認觸發條件。有 Test 就先測試，但官方文件寫明測試會真的執行：它會開網站、改檔案、呼叫已連接的工具。接著分別送出兩則模擬更新，
           <strong className="text-slate-100">另外加送一則其他訂單的訊息，檢查它會不會誤報</strong>
           。演練完把這個 Routine 停用。
         </Callout>
