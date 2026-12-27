@@ -19,6 +19,13 @@ import { SourceFoot, SRC } from './_Source';
  *              Super 100、Ultra 200 美元一個月。
  *   誰有 Bot　 docs.grok.com/grok-bot/faq：「Grok Bot is included on Premium, Super,
  *              and Ultra, for individuals and team seats; Plus and Free don't include it.」
+ *              同一條還寫著舊制也算：「and with legacy Grok Build Pro, Pro+, Ultra, and
+ *              self-serve Teams」，後面接「On The X Subscription, where new customers
+ *              start」。**所以畫面上要寫「新辦的話」**，否則手上已經有 Grok Build Pro
+ *              的學員會被告知要升級，而他其實已經有了。
+ *   年繳　　　 同一張 pricing 表：Plus 80、Premium 300、Super 1000、Ultra 2000 美元一年，
+ *              原文「Individual paid plans can be billed monthly or annually」，
+ *              Team 方案「billed monthly per seat and do not offer annual billing」。
  *   Team Bot　 docs.grok.com/grok-bot/team-bots：「a Team or Enterprise plan and at least
  *              one other person on your team」
  *   Slack　　　docs.grok.com/grok-bot/routine-triggers：「For Slack, invite the Grok Build
@@ -50,11 +57,11 @@ const SIDES = [
     name: 'Grok Bot',
     mine: false,
     rows: [
-      { icon: DoorOpen, k: '怎麼開', v: '方案要到 Premium 以上，登入才有那個主要的 Bot。Free 與 Plus 沒有。' },
+      { icon: DoorOpen, k: '怎麼開', v: '新辦的話方案要到 Premium 以上，登入才有那個主要的 Bot，Free 與 Plus 沒有。手上已經有舊的 Grok Build 付費方案也算。' },
       {
         icon: CreditCard,
         k: '費用',
-        v: 'X 訂閱分五階：Free 0、Plus 8、Premium 30、Super 100、Ultra 200 美元一個月，Grok Bot 要 Premium 以上。Team Bot 另外要 Team 或 Enterprise 方案，而且團隊裡至少要有另一個人。可以建幾個 Bot，官方文件沒有寫。',
+        v: 'X 訂閱五階，月繳 Free 0、Plus 8、Premium 30、Super 100、Ultra 200 美元；年繳便宜一些，Premium 是 300 美元一年。Team Bot 另外要 Team 或 Enterprise 方案，團隊裡至少要有另一個人，而且只能月繳。可以建幾個 Bot，官方文件沒有寫。',
       },
       {
         icon: Hash,

@@ -6,7 +6,15 @@ import { SourceFoot, SRC } from './_Source';
 /**
  * 讀信跟寄信是兩種權限，有沒有沙箱回答不了這一題。
  *
- * 出處抄自逐字稿〈各頁資料來源〉第 15 頁那兩條，製作時沒有重新開過（見 `_Source.tsx`）。
+ * **最後查證：2026-12-27**，兩條出處都真的開過。抄回來的原文（C-1）：
+ *   docs.grok.com/grok-bot/security/approvals-and-auto-review：
+ *     「It is on by default, and members can turn it off.」
+ *     「Auto-review is a model's judgment, so pair it with settings that don't depend
+ *      on a model: your network policy, your connector policy, inference hooks⋯」
+ *   muse.ai/security-and-privacy：
+ *     「Every interaction with the outside world runs through a Sentinel, which is a
+ *      separate agent from your Muse.」「Muse proposes actions, but only Sentinel can
+ *      grant permission to perform an action.」
  *
  * **「它判斷也可能出錯」這一句不要拿掉。** 審核設定是寫給模型看的規則，
  * 而模型每一次都要重新判斷一遍；少了這一句，整頁會讀起來像「設好就擋得住」（D-2 的過度承諾）。

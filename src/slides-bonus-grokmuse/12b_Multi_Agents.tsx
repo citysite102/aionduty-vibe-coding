@@ -14,6 +14,12 @@ import { SourceFoot, SRC } from './_Source';
  * 出處抄自逐字稿〈各頁資料來源〉第 13 頁那幾條（Grok Bot 1.0 的共用與追蹤、群組對話），
  * 製作時沒有重新開過（見 `_Source.tsx`）。
  *
+ * **三張卡要帶著那一句模擬回覆**（2026-12-27，product-truth）。上一版只有問句，
+ * 而結論那一句卻印出「90 箱今天出得掉、剩下 30 箱要調過來」，讀起來像 Bot 查到的；
+ * 更實際的問題是 `PROMPT` 照抄貼過去，Bot 手上零資料，它只能把那三個數字編出來。
+ * 複製鈕拿到的那段文字自己說不說得通，是 A-4 最後一條的驗收方式。
+ * 現在三句回覆同時印在卡上、也寫進 `PROMPT`，**改其中一邊就要改另一邊**。
+ *
  * **三個專責 Bot 的分工要互相不重疊。** 三個都去查庫存就不是分工，是重工；
  * 畫面上這三塊分別是「有沒有貨」「幾天到」「客人收不收」，彼此拿不到對方的答案。
  *
@@ -21,12 +27,34 @@ import { SourceFoot, SRC } from './_Source';
  * 而前面那張單從頭到尾只用了一個。
  */
 const WORKERS = [
-  { icon: Package, name: '庫存 Bot', ask: '120 箱湊不湊得齊？', from: '要的是本倉與其他倉的庫存表' },
-  { icon: Truck, name: '物流 Bot', ask: '分兩批送，各幾天到？', from: '要的是配送天數與地區加天的表' },
-  { icon: Headset, name: '客服 Bot', ask: '客人接不接受分批？', from: '要的是這個客人過去的往來紀錄' },
+  {
+    icon: Package,
+    name: '庫存 Bot',
+    ask: '120 箱湊不湊得齊？',
+    from: '要的是本倉與其他倉的庫存表',
+    ans: '本倉 90 箱，二倉可以調 30 箱',
+  },
+  {
+    icon: Truck,
+    name: '物流 Bot',
+    ask: '分兩批送，各幾天到？',
+    from: '要的是配送天數與地區加天的表',
+    ans: '第一批兩個工作天，第二批三個',
+  },
+  {
+    icon: Headset,
+    name: '客服 Bot',
+    ask: '客人接不接受分批？',
+    from: '要的是這個客人過去的往來紀錄',
+    ans: '去年有兩次接受分批到貨',
+  },
 ];
 
-const PROMPT = `客人把這批從 30 箱加到 120 箱，仍然要週五前到。請分成三件事同時查：一、120 箱湊不湊得齊，不夠的話差多少。二、如果分兩批送，各自幾天到。三、過去這個客人接不接受分批到貨。三邊查完再彙整成一句判斷，缺資料就列出要問誰。只做模擬，不聯絡任何人、不回覆客人。`;
+const PROMPT = `客人把這批從 30 箱加到 120 箱，仍然要週五前到。這件事要同時確認三件互不相干的事：120 箱湊不湊得齊、分兩批送各自幾天到、這個客人接不接受分批。下面是三邊回我的話，都是模擬資料：
+倉庫說「本倉 90 箱，二倉可以調 30 箱過來。」
+物流說「分兩批送，第一批兩個工作天，第二批三個工作天。」
+客服說「這個客人去年有兩次接受分批到貨。」
+請把這三句併成一句判斷，並指出還缺什麼才答得了客人。只做模擬，不聯絡任何人、不回覆客人。`;
 
 export default function SlideGmMultiAgents() {
   return (
@@ -68,6 +96,10 @@ export default function SlideGmMultiAgents() {
               </div>
               <p className="mt-2 text-sm font-bold leading-relaxed text-slate-100">{w.ask}</p>
               <p className="mt-1 text-xs leading-relaxed text-slate-500">{w.from}</p>
+              <p className="mt-2 border-t border-slate-800 pt-2 text-sm leading-relaxed text-slate-300">
+                <span className="font-mono text-xs text-slate-600">模擬回覆　</span>
+                {w.ans}
+              </p>
             </div>
           ))}
         </AnimatedBlock>
@@ -80,9 +112,9 @@ export default function SlideGmMultiAgents() {
           <strong className="text-slate-100">主要的 Bot 把三邊的答案併成一句判斷回給我</strong>
           ：90 箱今天出得掉，剩下 30 箱要從別的倉調過來，客人過去接受過分批。
           <span className="mt-2 block text-sm text-slate-400">
-            這三個 Bot 一樣只讀得到你給它的東西。上面這一句是把三份模擬資料併起來的結果，
-            <strong className="text-slate-200">不是它自己去倉庫查的</strong>
-            。要它自己去查，得先把對應的系統接給每一個 Bot。
+            這三個 Bot 一樣只讀得到你給它的東西，
+            <strong className="text-slate-200">上面那三句模擬回覆就是這一輪給它的全部</strong>
+            。要它自己去倉庫查，得先把對應的系統接給每一個 Bot。
           </span>
         </AnimatedBlock>
 

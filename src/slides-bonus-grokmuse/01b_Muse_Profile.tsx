@@ -24,6 +24,10 @@ import museMascot from '../../assets/grokmuse/muse-mascot.jpg';
  * WhatsApp 可以直接跟它對話；權限是一個 app 一條，可以只給讀不給寄，
  * 隨時改得掉或斷得開，也可以選擇不讓互動拿去訓練模型。
  *
+ * `museSafety`（muse.ai 的安全那一篇）同日補開，原文：「You and your Muse share your own
+ * dedicated computer in the cloud」「a real up-to-date Chromium based browser」，
+ * 權限可以是「one-time, session-scoped, task-scoped, time-bounded, or perpetual」。
+ *
  * 兩個模型的差別同日查自官方頁（C-1）：
  *   Muse Spark　about.fb.com 2026-04：「the first model in our new Muse series」，
  *               「small and fast by design」，推理面向科學、數學、健康。

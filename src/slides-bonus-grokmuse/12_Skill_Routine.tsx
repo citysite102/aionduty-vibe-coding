@@ -83,7 +83,7 @@ export default function SlideGmSkillRoutine() {
           tone="warn"
           label="怎麼測"
           stepIndex={4}
-          footnote="指令裡要求先回草稿，看過再存；文件的預設流程是你說一句它就直接存起來。要讓 Routine 讀 Slack，得先把 Grok Build 的 app 邀進那個頻道，沒有邀進去觸發就不會跑。實際設定用獲准的測試頻道，演練完把那個 Routine 停用。"
+          footnote="指令裡要求先回草稿、看過再存。文件沒有寫它存之前會不會先給你看，不確定的時候就自己在指令裡寫明。要讓 Routine 讀 Slack，得先把 Grok Build 的 app 邀進那個頻道，沒有邀進去觸發就不會跑。實際設定用獲准的測試頻道，演練完把那個 Routine 停用。"
         >
           在取得同意的測試頻道送兩次：先送「明天早上備好」那一版，再送「今天備好」那一版，
           看它的判斷有沒有跟著改。
