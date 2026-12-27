@@ -30,7 +30,18 @@ import { SourceFoot, Src, SRC } from './_Source';
  *              one other person on your team」
  *   Slack　　　docs.grok.com/grok-bot/routine-triggers：「For Slack, invite the Grok Build
  *              app to the channel, or the Bot itself if it has its own Slack app;
- *              without it, the trigger never runs.」
+ *              without it, the trigger never runs.」同一頁還有一句**一定要寫上畫面**：
+ *              「Slack, GitHub, Microsoft Teams, Linear, Sentry, and PagerDuty triggers
+ *              use apps connected to your Grok Build account, **which are separate from
+ *              the apps a Bot uses to read and post**.」
+ *              Bot 已經接了 Slack 會貼文，不代表觸發就會動，那是另一個連接。
+ *
+ * **Grok Build 不等於 Grok Bot，也不等於 Routine**（2026-12-27 講師問的）：
+ *   Grok Build　　帳號平台，Bot 跑在它上面，app 的連接掛在這個帳號底下
+ *                 （舊方案 legacy Grok Build Pro／Pro+／Ultra 講的就是它）
+ *   Routine　　　 你在 Bot 裡建的自動化，由觸發條件加指示組成
+ *   Grok Build 的 Slack app　裝在工作區的連接器，事件先經過它才到得了觸發
+ * 一句話：**app 是管道，Routine 是跑在管道那一頭的自動化。**
  *
  * **2026-12-27 這一頁修過一次大的，別再犯：** 第一版寫「個人方案的價格、免費能不能建 Bot，
  * 官方文件都沒有寫」，而那兩件在 `x-subscription/pricing` 與 `grok-bot/faq` 上寫得清清楚楚。
@@ -63,10 +74,11 @@ const SIDES = [
         k: '費用',
         v: (
           <>
-            <Src to="grokPricing">X 訂閱五階</Src>，月繳 Free 0、Plus 8、Premium 30、Super 100、
-            Ultra 200 美元；年繳便宜一些，Premium 是 300 美元一年。
-            <Src to="grokTeamBots">Team Bot</Src> 另外要 Team 或 Enterprise 方案，
-            團隊裡至少要有另一個人，其中 Team 方案只能月繳。可以建幾個 Bot，官方文件沒有寫。
+            {/* 價格那一串不要跨行寫，JSX 的換行會在「Super 100、」後面多一個空格 */}
+            <Src to="grokPricing">X 訂閱五階</Src>
+            ，月繳 Free 0、Plus 8、Premium 30、Super 100、Ultra 200 美元；年繳便宜一些，Premium 是 300 美元一年。
+            <Src to="grokTeamBots">Team Bot</Src>
+            另外要 Team 或 Enterprise 方案，團隊裡至少要有另一個人，其中 Team 方案只能月繳。可以建幾個 Bot，官方文件沒有寫。
           </>
         ),
       },
@@ -75,8 +87,11 @@ const SIDES = [
         k: '要先連什麼',
         v: (
           <>
-            要讓 Routine 讀 Slack，得先把 <Src to="grokTriggers">Grok Build 的 app</Src>{' '}
-            邀進那個頻道，沒有邀進去觸發就不會跑。公司的 Slack 多半要工作區管理員才裝得了 app。
+            要讓 Routine 讀 Slack，得先把{' '}
+            <Src to="grokTriggers">Grok Build 的 app</Src>{' '}
+            邀進那個頻道，沒有邀進去觸發就不會跑。它連的是你的 Grok Build 帳號，
+            <strong className="text-slate-100">跟 Bot 平常用來讀寫 Slack 的那一個是分開的兩套</strong>
+            。公司的 Slack 多半要工作區管理員才裝得了 app。
           </>
         ),
       },
