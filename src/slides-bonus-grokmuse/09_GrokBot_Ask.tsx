@@ -38,7 +38,13 @@ export default function SlideGmGrokAsk() {
   return (
     <SlideLayout title="如果只請它整理訊息，會漏掉什麼？" subtitle="How you ask" icon={ListChecks}>
       <div className="min-h-full max-w-6xl mx-auto flex flex-col gap-4">
-        <AnimatedBlock stepIndex={1} className="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <AnimatedBlock stepIndex={1} as="p" className="text-base leading-relaxed text-slate-300">
+          我先去問了四個人，
+          <strong className="text-slate-100">把他們回的話整理成下面四則貼給 Bot</strong>
+          。
+        </AnimatedBlock>
+
+        <AnimatedBlock stepIndex={2} className="grid grid-cols-1 md:grid-cols-4 gap-3">
           {MESSAGES.map((m) => (
             <div key={m.who} className="rounded-xl border border-slate-800 bg-slate-900 p-4">
               <div className="flex items-center gap-2">
@@ -50,12 +56,12 @@ export default function SlideGmGrokAsk() {
           ))}
         </AnimatedBlock>
 
-        <AnimatedBlock stepIndex={2}>
+        <AnimatedBlock stepIndex={3}>
           <AskFirst note="四則都讀完了，少了哪一個答案？" />
         </AnimatedBlock>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <Callout tone="bad" label="只說「幫我整理大家講了什麼」" stepIndex={3}>
+          <Callout tone="bad" label="只說「幫我整理大家講了什麼」" stepIndex={4}>
             「庫存夠、物流兩個工作天，出貨組已經在排了。」
             <span className="mt-2 block text-sm text-slate-400">
               四則都在裡面，可是讀完還是得自己想一次：
@@ -63,7 +69,7 @@ export default function SlideGmGrokAsk() {
             </span>
           </Callout>
 
-          <Callout tone="good" label="把問題問明確" stepIndex={4}>
+          <Callout tone="good" label="把問題問明確" stepIndex={5}>
             「客人要週五下班前收到。今天幾點出得去？誰還沒給我確定的日期？」
             <span className="mt-2 block text-sm text-slate-400">
               拿回來的是一個名字：
@@ -72,7 +78,7 @@ export default function SlideGmGrokAsk() {
           </Callout>
         </div>
 
-        <AnimatedBlock stepIndex={5}>
+        <AnimatedBlock stepIndex={6}>
           <CopyBlock label="示範文字" note="四則訊息與兩個要求，一起貼" text={PROMPT} size="xs" />
         </AnimatedBlock>
 

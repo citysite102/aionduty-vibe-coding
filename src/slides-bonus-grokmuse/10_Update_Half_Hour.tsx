@@ -27,22 +27,35 @@ export default function SlideGmUpdateHalfHour() {
   return (
     <SlideLayout title="「30 箱都有現貨，明天早上備好」" subtitle="Update 1" icon={Package}>
       <div className="min-h-full max-w-5xl mx-auto flex flex-col gap-4">
-        <AnimatedBlock stepIndex={1} className="rounded-2xl border border-slate-800 bg-slate-900 px-5 py-4">
+        {/*
+          **卡片的抬頭要寫清楚是「人回的」**（2026-12-27 講師）。原本只寫「倉庫」兩個字，
+          在一疊從頭到尾在講 Bot 的簡報裡，那兩個字會被讀成某個 agent 的名字。
+          前一頁四張卡並排的時候還看得出是四個同事，這一頁只有一張，沒頭沒尾。
+          上面那句「出貨組還沒回，倉庫先回了一則」原本只在口白裡，畫面上沒有，
+          所以讀者接不到這一則是從哪冒出來的。**不要為了版面乾淨把它拿掉。**
+        */}
+        <AnimatedBlock stepIndex={1} as="p" className="text-base leading-relaxed text-slate-300">
+          出貨組那一句「已經在排了」還沒有下文，
+          <strong className="text-slate-100">倉庫的同事先回了一則</strong>
+          。
+        </AnimatedBlock>
+
+        <AnimatedBlock stepIndex={2} className="rounded-2xl border border-slate-800 bg-slate-900 px-5 py-4">
           <div className="flex items-center gap-2">
             <Package size={15} className="text-slate-500 shrink-0" aria-hidden="true" />
-            <span className="text-sm font-bold text-slate-200">倉庫</span>
-            <span className="ml-auto font-mono text-xs text-slate-600">模擬訊息</span>
+            <span className="text-sm font-bold text-slate-200">倉庫同事回的訊息</span>
+            <span className="ml-auto font-mono text-xs text-slate-600">模擬資料</span>
           </div>
           <p className="mt-2 text-base leading-relaxed text-slate-200">
             「30 箱<strong className="text-slate-100">都有現貨</strong>，明天早上備好。」
           </p>
         </AnimatedBlock>
 
-        <AnimatedBlock stepIndex={2}>
+        <AnimatedBlock stepIndex={3}>
           <AskFirst note="看到「都有現貨」，可以回客人了嗎？" />
         </AnimatedBlock>
 
-        <AnimatedBlock stepIndex={3} className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+        <AnimatedBlock stepIndex={4} className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
           {/*
             頭尾兩個刻度靠邊對齊，中間三個置中。全部用 -translate-x-1/2 的話，
             週二會凸出容器左邊、週六會被右邊切掉一半。
@@ -98,13 +111,13 @@ export default function SlideGmUpdateHalfHour() {
           </div>
         </AnimatedBlock>
 
-        <Callout tone="warn" icon={AlertTriangle} label="週五到不了" stepIndex={4}>
+        <Callout tone="warn" icon={AlertTriangle} label="週五到不了" stepIndex={5}>
           明天早上備好，代表週三才出得去。兩個工作天是週五，
           <strong className="text-slate-100">這個收件地區再多一天，實際上是週六</strong>
           ，所以這一則還不能拿來回客人。
         </Callout>
 
-        <AnimatedBlock stepIndex={5}>
+        <AnimatedBlock stepIndex={6}>
           <CopyBlock label="示範文字" note="拿這一則測訂單助理，看它有沒有算到多的那一天" text={PROMPT} size="xs" />
         </AnimatedBlock>
       </div>
